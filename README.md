@@ -1,4 +1,4 @@
-# Nespresso Tracker
+# Coffee Pod Tracker
 
 A way to track which Nespresso pods we have tried and scored.
 
@@ -87,11 +87,11 @@ MongoDB Atlas has a free-forever **M0** tier (512 MB), which is plenty for this 
 
 ## Set up email with Resend
 
-New accounts must confirm their email address before they can log in, and users can reset a forgotten password by email. Both use [Resend](https://resend.com/) and are sent from `noreply@nespresso-tracker.com`.
+New accounts must confirm their email address before they can log in, and users can reset a forgotten password by email. Both use [Resend](https://resend.com/) and are sent from `noreply@coffeepodtracker.com`.
 
 1. **Create an account** at <https://resend.com/signup>.
-2. **Verify the sending domain**: in **Domains → Add Domain** add `nespresso-tracker.com`, then add the DNS records Resend shows (SPF and DKIM) at your DNS provider and click **Verify**. Resend will refuse to send from an unverified domain.
-3. **Create an API key**: **API Keys → Create API Key**, permission **Sending access**, restricted to the `nespresso-tracker.com` domain. Copy it straight away; it is only shown once.
+2. **Verify the sending domain**: in **Domains → Add Domain** add `coffeepodtracker.com`, then add the DNS records Resend shows (SPF and DKIM) at your DNS provider and click **Verify**. Resend will refuse to send from an unverified domain.
+3. **Create an API key**: **API Keys → Create API Key**, permission **Sending access**, restricted to the `coffeepodtracker.com` domain. Copy it straight away; it is only shown once.
 4. **Put it in `.env`** (and in the Render environment variables for production):
 
    ```text
@@ -179,8 +179,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs the tests with coverage on ever
 ## Run with Docker
 
 ```bash
-docker build -t nespresso-tracker .
-docker run --rm --env-file .env -p 3000:3000 nespresso-tracker
+docker build -t coffeepodtracker .
+docker run --rm --env-file .env -p 3000:3000 coffeepodtracker
 ```
 
 Then open <http://localhost:3000>.
@@ -207,7 +207,7 @@ Then open <http://localhost:3000>.
    | `GOOGLE_TAG_ID` | Optional. Your Google Tag Manager container ID (`GTM-XXXXXXX`); see [Analytics and cookie consent](#analytics-and-cookie-consent) |
 
    Render sets `PORT` automatically. The Node version comes from `.node-version` (`26`).
-6. Click **Create Web Service** and watch the logs for `Nespresso Tracker is open`.
+6. Click **Create Web Service** and watch the logs for `Coffee Pod Tracker is open`.
 7. Set the **Health Check Path** to `/healthz` (Settings → Health & Alerts).
 8. Open your `https://<name>.onrender.com` URL, register, confirm your email, then [make yourself an admin](#make-yourself-an-admin) against the `podcafe` database.
 
