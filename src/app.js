@@ -40,6 +40,29 @@ export function createApp({ authRateLimit } = {}) {
   // Render terminates TLS at its proxy; needed for secure cookies and correct client IPs.
   app.set('trust proxy', 1);
 
+  // Redirect legacy domain to Coffee Pod Tracker
+  app.use((req, res, next) => {
+    const oldDomains = [
+      'nespresso-tracker.com',
+      'www.nespresso-tracker.com',
+    ];
+    if (req.path === '/healthz') return next();
+    if (
+      oldDomains.includes(req.hostname.toLowerCase()) &&
+      ['GET', 'HEAD'].includes(req.method)
+    ) {
+      const destination =
+        'https://coffeepodtracker.com' + req.originalUrl;
+      if (/^\/(reset-password|confirm-email)\//.test(req.path)) {
+        res.set('Cache-Control', 'no-store');
+        res.set('Referrer-Policy', 'no-referrer');
+        return res.redirect(302, destination);
+      }
+      return res.redirect(301, destination);
+    }
+    next();
+  });
+
   app.use(
     helmet({
       contentSecurityPolicy: {
