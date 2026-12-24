@@ -34,7 +34,7 @@ describe('confirm email', () => {
   it('refuses login until the email is confirmed, then lets the user in after confirming', async () => {
     await registerUnconfirmed(app, 'jayne');
     const welcome = await waitForEmail();
-    expect(welcome.from).toBe('Nespresso Tracker <noreply@nespresso-tracker.com>');
+    expect(welcome.from).toBe('Coffee Pod Tracker <noreply@coffeepodtracker.com>');
     expect(welcome.subject).toMatch(/confirm/i);
 
     const refused = await loginAs(app, 'jayne');
@@ -129,7 +129,7 @@ describe('forgot password', () => {
     await requestReset();
     const message = await waitForEmail();
     expect(message.to).toBe('jayne@example.com');
-    expect(message.from).toBe('Nespresso Tracker <noreply@nespresso-tracker.com>');
+    expect(message.from).toBe('Coffee Pod Tracker <noreply@coffeepodtracker.com>');
     expect(message.text).toContain('http://app.test/reset-password/');
 
     const token = tokenOf(linkPath(message));

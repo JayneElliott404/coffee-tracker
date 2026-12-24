@@ -99,7 +99,7 @@ describe('cookie policy page', () => {
     const res = await request(app).get('/cookies');
     expect(res.status).toBe(200);
     expect(res.headers['x-robots-tag']).toBeUndefined();
-    expect(res.text).toContain('nespresso-tracker.sid');
+    expect(res.text).toContain('coffeepodtracker.sid');
     expect(res.text).toContain('x-csrf-token');
   });
 

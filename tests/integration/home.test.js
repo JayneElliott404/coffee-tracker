@@ -7,7 +7,7 @@ setupTestDb();
 
 let app;
 beforeAll(() => {
-  vi.stubEnv('APP_URL', 'https://nespresso-tracker.example/');
+  vi.stubEnv('APP_URL', 'https://coffeepodtracker.example/');
   app = createApp({ authRateLimit: 1000 });
 });
 afterAll(() => vi.unstubAllEnvs());
@@ -18,12 +18,12 @@ describe('public homepage', () => {
   it('renders a content page for logged-out visitors instead of redirecting to login', async () => {
     const res = await request(app).get('/');
     expect(res.status).toBe(200);
-    expect(res.text).toContain('<title>Nespresso Pod Tracker – Track, Rate &amp; Review Your Coffee Pods</title>');
-    expect(res.text).toContain('<meta name="description" content="Discover Nespresso Tracker, your personal coffee pod tracker.');
-    expect(res.text).toContain('<link rel="canonical" href="https://nespresso-tracker.example/">');
-    expect(res.text).toContain('<meta property="og:image" content="https://nespresso-tracker.example/img/home-og.jpg">');
+    expect(res.text).toContain('<title>Coffee Pod Tracker – Track, Rate &amp; Review Your Nespresso Coffee Pods</title>');
+    expect(res.text).toContain('<meta name="description" content="Track your Nespresso Original and Vertuo coffee pods, rate your favourites,');
+    expect(res.text).toContain('<link rel="canonical" href="https://coffeepodtracker.example/">');
+    expect(res.text).toContain('<meta property="og:image" content="https://coffeepodtracker.example/img/home-og.jpg">');
     expect(count(res.text, /<h1[ >]/g)).toBe(1);
-    expect(res.text).toContain('Your Personal Nespresso Pod Tracker');
+    expect(res.text).toContain('Your Personal Coffee Pod Tracker');
     expect(res.text).toMatch(/<a href="\/register"[^>]*>[^<]*<i[^>]*><\/i>Start Tracking Your Coffee Pods<\/a>/);
     expect(res.headers['x-robots-tag']).toBeUndefined();
     expect(res.text).not.toContain('name="robots"');
@@ -34,7 +34,7 @@ describe('public homepage', () => {
     const block = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
     const data = JSON.parse(block[1]);
     expect(data.map((item) => item['@type'])).toEqual(['WebSite', 'WebApplication']);
-    expect(data[0].url).toBe('https://nespresso-tracker.example/');
+    expect(data[0].url).toBe('https://coffeepodtracker.example/');
   });
 
   it('gives every image alt text and dimensions, and lazy-loads only below the fold', async () => {
@@ -103,7 +103,7 @@ describe('crawler controls', () => {
     expect(res.status).toBe(200);
     expect(res.type).toBe('text/plain');
     for (const path of ['/pods', '/stats', '/account', '/admin']) expect(res.text).toContain(`Disallow: ${path}\n`);
-    expect(res.text).toContain('Sitemap: https://nespresso-tracker.example/sitemap.xml');
+    expect(res.text).toContain('Sitemap: https://coffeepodtracker.example/sitemap.xml');
     expect(res.text).not.toMatch(/Disallow: \/\s/);
   });
 
@@ -112,9 +112,9 @@ describe('crawler controls', () => {
     expect(res.status).toBe(200);
     expect(res.type).toBe('application/xml');
     expect([...res.text.matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1])).toEqual([
-      'https://nespresso-tracker.example/',
-      'https://nespresso-tracker.example/register',
-      'https://nespresso-tracker.example/cookies',
+      'https://coffeepodtracker.example/',
+      'https://coffeepodtracker.example/register',
+      'https://coffeepodtracker.example/cookies',
     ]);
   });
 
@@ -139,7 +139,7 @@ describe('crawler controls', () => {
     expect(register.status).toBe(200);
     expect(register.headers['x-robots-tag']).toBeUndefined();
     expect(register.text).not.toContain('name="robots"');
-    expect(register.text).toContain('<link rel="canonical" href="https://nespresso-tracker.example/register">');
+    expect(register.text).toContain('<link rel="canonical" href="https://coffeepodtracker.example/register">');
     expect(register.text).toContain('<meta name="description"');
   });
 });

@@ -14,7 +14,7 @@ export async function loadUser(req, res, next) {
     delete req.session.userId;
     // Covers accounts that existed before email confirmation was introduced.
     if (user && !user.disabled) {
-      req.flash('error', 'Please confirm your email address to keep using Nespresso Tracker. We have emailed you a link.');
+      req.flash('error', 'Please confirm your email address to keep using Coffee Pod Tracker. We have emailed you a link.');
       await sendConfirmation(user);
     } else {
       req.flash('error', user ? 'Your account has been disabled.' : 'Please log in again.');

@@ -8,8 +8,8 @@
   <meta name="google-tag-id" content="<%= googleTagId %>">
 <% } %>
 <%
-  // Optional SEO locals: fullTitle (replaces the "· Nespresso Tracker" suffix), metaDescription, canonicalPath, ogImage, jsonLd.
-  const pageTitle = locals.fullTitle || (locals.title ? `${title} · Nespresso Tracker` : 'Nespresso Tracker');
+  // Optional SEO locals: fullTitle (replaces the "· Coffee Pod Tracker" suffix), metaDescription, canonicalPath, ogImage, jsonLd.
+  const pageTitle = locals.fullTitle || (locals.title ? `${title} · Coffee Pod Tracker` : 'Coffee Pod Tracker');
   const origin = locals.baseUrl || '';
   const canonicalUrl = locals.canonicalPath ? origin + locals.canonicalPath : null;
   const ogImageUrl = locals.ogImage ? origin + locals.ogImage : null;
@@ -24,7 +24,7 @@
 <% if (canonicalUrl) { %>
   <link rel="canonical" href="<%= canonicalUrl %>">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nespresso Tracker">
+  <meta property="og:site_name" content="Coffee Pod Tracker">
   <meta property="og:title" content="<%= pageTitle %>">
   <% if (locals.metaDescription) { %><meta property="og:description" content="<%= metaDescription %>"><% } %>
   <meta property="og:url" content="<%= canonicalUrl %>">

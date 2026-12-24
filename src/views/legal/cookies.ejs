@@ -2,7 +2,7 @@
 <div class="row justify-content-center">
   <div class="col-lg-9 col-xl-8 legal-page">
     <h1 class="h2 mb-1">Cookie policy</h1>
-    <p>Cookies are small text files stored on your device. This page lists the cookies Nespresso Tracker uses and lets you change your choice about analytics cookies at any time.</p>
+    <p>Cookies are small text files stored on your device. This page lists the cookies Coffee Pod Tracker uses and lets you change your choice about analytics cookies at any time.</p>
 
     <% if (locals.googleTagId) { %>
     <div class="card card-cafe mb-4" id="cookie-choice">
@@ -27,8 +27,8 @@
       <table class="table table-sm align-top">
         <thead><tr><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Set by</th><th scope="col">Lasts</th></tr></thead>
         <tbody>
-          <tr><td><code>nespresso-tracker.sid</code></td><td>Keeps you logged in and identifies your session</td><td>Us (first party)</td><td>Up to 7 days</td></tr>
-          <tr><td><code>*nespresso-tracker.x-csrf-token</code></td><td>Protects forms from forgery (CSRF)</td><td>Us (first party)</td><td>Until you close your browser</td></tr>
+          <tr><td><code>coffeepodtracker.sid</code></td><td>Keeps you logged in and identifies your session</td><td>Us (first party)</td><td>Up to 7 days</td></tr>
+          <tr><td><code>*coffeepodtracker.x-csrf-token</code></td><td>Protects forms from forgery (CSRF)</td><td>Us (first party)</td><td>Until you close your browser</td></tr>
           <% if (locals.googleTagId) { %>
           <tr><td><code>nt_consent</code></td><td>Remembers whether you accepted or rejected analytics cookies</td><td>Us (first party)</td><td>6 months</td></tr>
           <% } %>

@@ -116,12 +116,12 @@ describe('changing your mind', () => {
     init({ reload });
     document.cookie = '_ga=GA1.1.1; Path=/; Domain=.example.com';
     document.cookie = '_ga_ABC123=GS1.1; Path=/';
-    document.cookie = 'nespresso-tracker.sid=keep-me; Path=/';
+    document.cookie = 'coffeepodtracker.sid=keep-me; Path=/';
 
     click('[data-consent-choice="denied"]');
 
     expect(readConsent()).toBe('denied');
-    expect(cookieNames()).toEqual(expect.arrayContaining(['nespresso-tracker.sid', 'nt_consent']));
+    expect(cookieNames()).toEqual(expect.arrayContaining(['coffeepodtracker.sid', 'nt_consent']));
     expect(cookieNames().filter((name) => name.startsWith('_ga'))).toEqual([]);
     const last = window.dataLayer.at(-1);
     expect([last[0], last[1], last[2].analytics_storage]).toEqual(['consent', 'update', 'denied']);

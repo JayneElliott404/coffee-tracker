@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { PUBLIC_PATHS, baseUrlOf } from '../middleware/seo.js';
 
-const TITLE = 'Nespresso Pod Tracker – Track, Rate & Review Your Coffee Pods';
+const TITLE = 'Coffee Pod Tracker – Track, Rate & Review Your Nespresso Coffee Pods';
 const DESCRIPTION =
-  "Discover Nespresso Tracker, your personal coffee pod tracker. Record capsules you've tried, rate your favourites and keep track of your coffee collection.";
+  "Track your Nespresso Original and Vertuo coffee pods, rate your favourites, record tasting notes and manage your personal coffee collection for free";
 
 // Personal areas only. Auth pages stay crawlable so Google can read their noindex header.
 const DISALLOWED = ['/pods', '/stats', '/account', '/admin', '/logout'];
@@ -27,7 +27,7 @@ export function homeRouter() {
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: 'Nespresso Tracker',
+          name: 'Coffee Pod Tracker',
           url: `${baseUrl}/`,
           description: DESCRIPTION,
           inLanguage: 'en-GB',
@@ -35,7 +35,7 @@ export function homeRouter() {
         {
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          name: 'Nespresso Tracker',
+          name: 'Coffee Pod Tracker',
           url: `${baseUrl}/`,
           description: DESCRIPTION,
           applicationCategory: 'LifestyleApplication',

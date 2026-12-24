@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 import { CONFIRM_EMAIL, issueToken } from './emailTokens.js';
 
-export const FROM_ADDRESS = 'Nespresso Tracker <noreply@nespresso-tracker.com>';
+export const FROM_ADDRESS = 'Coffee Pod Tracker <noreply@coffeepodtracker.com>';
 
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -27,7 +27,7 @@ export async function sendEmail({ to, subject, text, html }) {
 
 const layout = (name, intro, url, buttonLabel, outro) => ({
   html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#3b2a20">
-<h2 style="margin-bottom:8px">Nespresso Tracker</h2>
+<h2 style="margin-bottom:8px">Coffee Pod Tracker</h2>
 <p>Hi ${escapeHtml(name)},</p>
 <p>${intro}</p>
 <p><a href="${escapeHtml(url)}" style="display:inline-block;background:#3b2a20;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">${buttonLabel}</a></p>
@@ -41,8 +41,8 @@ export function sendConfirmationEmail(user, token) {
   return sendEmail({
     to: user.username,
     subject: 'Confirm your email address',
-    text: `Hi ${user.name},\n\nPlease confirm your email address to start using Nespresso Tracker:\n${url}\n\nThis link expires in 24 hours. If you didn't create an account, you can ignore this email.`,
-    ...layout(user.name, 'Please confirm your email address to start using Nespresso Tracker.', url, 'Confirm my email', "This link expires in 24 hours. If you didn't create an account, you can ignore this email."),
+    text: `Hi ${user.name},\n\nPlease confirm your email address to start using Coffee Pod Tracker:\n${url}\n\nThis link expires in 24 hours. If you didn't create an account, you can ignore this email.`,
+    ...layout(user.name, 'Please confirm your email address to start using Coffee Pod Tracker.', url, 'Confirm my email', "This link expires in 24 hours. If you didn't create an account, you can ignore this email."),
   });
 }
 
@@ -61,7 +61,7 @@ export function sendPasswordResetEmail(user, token) {
   return sendEmail({
     to: user.username,
     subject: 'Reset your password',
-    text: `Hi ${user.name},\n\nSomeone asked to reset your Nespresso Tracker password. To choose a new one, open:\n${url}\n\nThis link expires in 1 hour and works once. If it wasn't you, ignore this email; your password won't change.`,
-    ...layout(user.name, 'Someone asked to reset your Nespresso Tracker password. Choose a new one with the button below.', url, 'Reset my password', "This link expires in 1 hour and works once. If it wasn't you, ignore this email; your password won't change."),
+    text: `Hi ${user.name},\n\nSomeone asked to reset your Coffee Pod Tracker password. To choose a new one, open:\n${url}\n\nThis link expires in 1 hour and works once. If it wasn't you, ignore this email; your password won't change.`,
+    ...layout(user.name, 'Someone asked to reset your Coffee Pod Tracker password. Choose a new one with the button below.', url, 'Reset my password', "This link expires in 1 hour and works once. If it wasn't you, ignore this email; your password won't change."),
   });
 }

@@ -68,7 +68,7 @@ export function authRouter({ authRateLimit = 10 } = {}) {
   router.get('/register', redirectIfLoggedIn, (req, res) => {
     res.render('auth/register', {
       title: 'Create an account',
-      metaDescription: 'Create a free Nespresso Tracker account to record the coffee pods you have tried, rate your favourites and keep tasting notes.',
+      metaDescription: 'Create a free Coffee Pod Tracker account to record the coffee pods you have tried, rate your favourites and keep tasting notes.',
       canonicalPath: '/register',
       values: {},
       errors: {},
@@ -106,7 +106,7 @@ export function authRouter({ authRateLimit = 10 } = {}) {
   router.post('/logout', (req, res, next) => {
     req.session.destroy((err) => {
       if (err) return next(err);
-      res.clearCookie('nespresso-tracker.sid');
+      res.clearCookie('coffeepodtracker.sid');
       res.redirect('/');
     });
   });
